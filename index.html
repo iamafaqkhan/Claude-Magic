@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gardenza – Gardening & Landscaping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green-dark: #1a3a1f;
+    --green-mid: #2d5a30;
+    --green-light: #4a8c4e;
+    --green-accent: #6ab870;
+    --cream: #f5f0e8;
+    --cream-dark: #ede5d0;
+    --brown: #8b6914;
+    --brown-light: #c49a3c;
+    --white: #ffffff;
+    --text-dark: #1c2820;
+    --text-mid: #3d4f41;
+    --text-light: #6b7c6e;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 4px;
+    --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+
+  /* ── SCROLL FADE IN ── */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.75);
+    font-size: 0.78rem;
+    padding: 8px 0;
+    letter-spacing: 0.02em;
+  }
+  .topbar-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .topbar a { color: rgba(255,255,255,0.75); transition: color 0.2s; }
+  .topbar a:hover { color: var(--green-accent); }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 20px; }
+  .topbar-item { display: flex; align-items: center; gap: 6px; }
+  .topbar-item svg { width:14px; height:14px; opacity:0.7; }
+
+  /* ── HEADER / NAV ── */
+  .header {
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s;
+  }
+  .header.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.10); }
+  .nav-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    letter-spacing: -0.02em;
+  }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--green-mid);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width:22px; height:22px; fill: var(--white); }
+  .logo span { color: var(--green-light); }
+
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    position: relative;
+    transition: color var(--transition);
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0; height: 2px;
+    background: var(--green-accent);
+    transition: width var(--transition);
+  }
+  .nav-links a:hover { color: var(--green-dark); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--green-mid);
+    color: var(--white) !important;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-size: 0.83rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    transition: background var(--transition) !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--green-dark) !important; color: var(--white) !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--green-dark); border-radius: 2px; transition: var(--transition); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    background: var(--green-dark);
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(135deg, rgba(26,58,31,0.85) 0%, rgba(26,58,31,0.55) 50%, rgba(26,58,31,0.75) 100%),
+      url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1800&q=80') center/cover no-repeat;
+    z-index: 0;
+  }
+  /* Animated leaf particles */
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(106,184,112,0.15) 0%, transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(74,140,78,0.12) 0%, transparent 50%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .hero-text { }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(106,184,112,0.2);
+    border: 1px solid rgba(106,184,112,0.4);
+    color: var(--green-accent);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green-accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green-accent);
+  }
+  .hero p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green-accent);
+    color: var(--green-dark);
+    padding: 15px 32px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 2px solid var(--green-accent);
+    cursor: pointer;
+    transition: all var(--transition);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: transparent; color: var(--green-accent); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 15px 32px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 2px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all var(--transition);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 52px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--green-accent);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: heroFloat 6s ease-in-out infinite;
+  }
+  @keyframes heroFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .hero-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hero-card {
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 24px;
+    transition: background var(--transition);
+  }
+  .hero-card:hover { background: rgba(255,255,255,0.15); }
+  .hero-card-icon {
+    width: 44px; height: 44px;
+    background: var(--green-accent);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .hero-card-icon svg { width:22px; height:22px; fill: var(--green-dark); }
+  .hero-card h4 {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .hero-card p { font-size: 0.78rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  /* ── FEATURES STRIP ── */
+  .features-strip {
+    background: var(--cream);
+    padding: 60px 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .features-strip-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .feature-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .feature-icon {
+    width: 52px; height: 52px;
+    background: var(--green-mid);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .feature-icon svg { width: 24px; height: 24px; fill: var(--white); }
+  .feature-text h4 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--green-dark);
+    margin-bottom: 4px;
+  }
+  .feature-text p { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 0; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--green-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 28px; height: 2px;
+    background: var(--green-accent);
+  }
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.5vw, 3rem);
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .section-heading em { font-style: italic; color: var(--green-light); }
+  .section-sub {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-top: 16px;
+    max-width: 520px;
+  }
+  .btn-green {
+    background: var(--green-mid);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 2px solid var(--green-mid);
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all var(--transition);
+  }
+  .btn-green:hover { background: var(--green-dark); border-color: var(--green-dark); }
+  .btn-green-outline {
+    background: transparent;
+    color: var(--green-mid);
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 2px solid var(--green-mid);
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all var(--transition);
+  }
+  .btn-green-outline:hover { background: var(--green-mid); color: var(--white); }
+
+  /* ── ABOUT ── */
+  .about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-images {
+    position: relative;
+    height: 520px;
+  }
+  .about-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 75%;
+    height: 82%;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(26,58,31,0.2);
+  }
+  .about-img-small {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 52%;
+    height: 52%;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+    border: 6px solid var(--white);
+  }
+  .about-badge {
+    position: absolute;
+    top: 44%;
+    left: 62%;
+    transform: translate(-50%, -50%);
+    background: var(--green-mid);
+    color: var(--white);
+    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(45,90,48,0.4);
+    z-index: 3;
+    border: 4px solid var(--white);
+  }
+  .about-badge-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .about-badge-text { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; margin-top: 2px; }
+
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 32px 0; }
+  .about-feat {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 18px;
+    background: var(--cream);
+    border-radius: 8px;
+    border-left: 3px solid var(--green-accent);
+  }
+  .about-feat-icon { color: var(--green-mid); margin-top: 2px; flex-shrink: 0; }
+  .about-feat-icon svg { width:18px; height:18px; fill: var(--green-mid); }
+  .about-feat h5 { font-size: 0.88rem; font-weight: 600; color: var(--green-dark); margin-bottom: 3px; }
+  .about-feat p { font-size: 0.78rem; color: var(--text-light); line-height: 1.5; }
+  .about-cta { display: flex; gap: 20px; align-items: center; margin-top: 8px; }
+  .about-cta-person { display: flex; align-items: center; gap: 12px; }
+  .about-cta-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--green-accent);
+  }
+  .about-cta-name { font-weight: 600; font-size: 0.88rem; color: var(--green-dark); }
+  .about-cta-role { font-size: 0.75rem; color: var(--text-light); }
+
+  /* ── SERVICES ── */
+  .services { background: var(--cream); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .service-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    transition: transform var(--transition), box-shadow var(--transition);
+    group: true;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(26,58,31,0.15); }
+  .service-img {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+  }
+  .service-img img { width:100%; height:100%; object-fit:cover; transition: transform 0.6s ease; }
+  .service-card:hover .service-img img { transform: scale(1.06); }
+  .service-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,58,31,0.5) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+  .service-card:hover .service-img-overlay { opacity: 1; }
+  .service-num {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--green-accent);
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .service-body { padding: 28px; }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--cream);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    border: 1px solid var(--cream-dark);
+  }
+  .service-icon svg { width:22px; height:22px; fill: var(--green-mid); }
+  .service-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+  }
+  .service-body p { font-size: 0.85rem; color: var(--text-light); line-height: 1.65; margin-bottom: 20px; }
+  .service-link {
+    color: var(--green-mid);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: gap var(--transition);
+  }
+  .service-link:hover { gap: 10px; }
+  .service-link svg { width:14px; height:14px; fill: var(--green-mid); }
+
+  /* ── WHY CHOOSE US ── */
+  .why { background: var(--white); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .why-img {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 560px;
+    box-shadow: 0 24px 60px rgba(26,58,31,0.18);
+  }
+  .why-img img { width:100%; height:100%; object-fit:cover; }
+  .why-img-badge {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    display: flex; gap: 14px; align-items: center;
+  }
+  .why-img-badge-icon { font-size: 2rem; }
+  .why-img-badge-text strong { display: block; font-size: 1.1rem; font-weight: 700; color: var(--green-dark); }
+  .why-img-badge-text span { font-size: 0.75rem; color: var(--text-light); }
+  .why-list { display: flex; flex-direction: column; gap: 24px; margin: 32px 0; }
+  .why-item {
+    display: flex;
+    gap: 18px;
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: all var(--transition);
+    cursor: default;
+  }
+  .why-item:hover { background: var(--cream); border-color: var(--cream-dark); }
+  .why-item-num {
+    width: 44px; height: 44px;
+    background: var(--green-dark);
+    color: var(--white);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: background var(--transition);
+  }
+  .why-item:hover .why-item-num { background: var(--green-accent); color: var(--green-dark); }
+  .why-item h4 { font-family: var(--font-display); font-size: 1rem; color: var(--green-dark); margin-bottom: 6px; }
+  .why-item p { font-size: 0.83rem; color: var(--text-light); line-height: 1.6; }
+
+  /* ── PROCESS ── */
+  .process { background: var(--green-dark); padding: 100px 0; }
+  .process .section-tag { color: var(--green-accent); }
+  .process .section-heading { color: var(--white); }
+  .process .section-sub { color: rgba(255,255,255,0.6); }
+  .process-header { text-align: center; margin-bottom: 72px; }
+  .process-header .section-tag { justify-content: center; }
+  .process-header .section-tag::before { background: var(--green-accent); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: linear-gradient(to right, var(--green-accent), var(--green-mid));
+    z-index: 0;
+  }
+  .process-step { text-align: center; position: relative; z-index: 1; }
+  .process-step-num {
+    width: 64px; height: 64px;
+    background: var(--green-mid);
+    border: 3px solid var(--green-accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0 auto 24px;
+    transition: background var(--transition);
+  }
+  .process-step:hover .process-step-num { background: var(--green-accent); color: var(--green-dark); }
+  .process-step h4 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .process-step p { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ── PROJECTS / GALLERY ── */
+  .projects { background: var(--white); }
+  .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+  .projects-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px; }
+  .filter-btn {
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+    color: var(--text-mid);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--green-mid);
+    border-color: var(--green-mid);
+    color: var(--white);
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 260px;
+    gap: 20px;
+  }
+  .project-item {
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .project-item.wide { grid-column: span 2; }
+  .project-item.tall { grid-row: span 2; }
+  .project-item img { width:100%; height:100%; object-fit:cover; transition: transform 0.6s ease; }
+  .project-item:hover img { transform: scale(1.08); }
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,58,31,0.85) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity var(--transition);
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+  }
+  .project-item:hover .project-overlay { opacity: 1; }
+  .project-overlay-content h4 {
+    font-family: var(--font-display);
+    color: var(--white);
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+  .project-overlay-content p { font-size: 0.78rem; color: rgba(255,255,255,0.7); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--cream); }
+  .testimonials-header { text-align: center; margin-bottom: 60px; }
+  .testimonials-header .section-tag { justify-content: center; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .testimonial-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 36px 32px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    position: relative;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(26,58,31,0.12); }
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -8px;
+    left: 28px;
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--green-accent);
+    line-height: 1;
+    opacity: 0.6;
+  }
+  .stars { display: flex; gap: 3px; margin-bottom: 18px; }
+  .stars svg { width:16px; height:16px; fill: var(--brown-light); }
+  .testimonial-text { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 24px; font-style: italic; }
+  .testimonial-author { display: flex; gap: 14px; align-items: center; border-top: 1px solid var(--cream-dark); padding-top: 20px; }
+  .testimonial-avatar { width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--green-accent); }
+  .testimonial-name { font-weight: 600; font-size: 0.88rem; color: var(--green-dark); }
+  .testimonial-role { font-size: 0.75rem; color: var(--text-light); margin-top: 2px; }
+
+  /* ── STATS BAND ── */
+  .stats-band { background: var(--green-mid); padding: 80px 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center; }
+  .stat-item { }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-suffix { font-size: 1.8rem; }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 8px; }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--white); }
+  .pricing-header { text-align: center; margin-bottom: 60px; }
+  .pricing-header .section-tag { justify-content: center; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .pricing-card {
+    border-radius: 14px;
+    padding: 44px 36px;
+    border: 2px solid var(--cream-dark);
+    background: var(--white);
+    transition: all var(--transition);
+    position: relative;
+  }
+  .pricing-card.popular {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+  }
+  .pricing-card:hover:not(.popular) { border-color: var(--green-accent); transform: translateY(-4px); }
+  .pricing-badge {
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--green-accent);
+    color: var(--green-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 5px 16px;
+    border-radius: 20px;
+  }
+  .pricing-plan {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--green-light);
+    margin-bottom: 12px;
+  }
+  .pricing-card.popular .pricing-plan { color: var(--green-accent); }
+  .pricing-price {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .pricing-card.popular .pricing-price { color: var(--white); }
+  .pricing-price sup { font-size: 1.2rem; vertical-align: top; margin-top: 10px; display: inline-block; }
+  .pricing-period {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 28px;
+  }
+  .pricing-card.popular .pricing-period { color: rgba(255,255,255,0.55); }
+  .pricing-features { list-style: none; margin-bottom: 36px; display: flex; flex-direction: column; gap: 12px; }
+  .pricing-features li {
+    display: flex; gap: 10px; align-items: center;
+    font-size: 0.875rem;
+    color: var(--text-mid);
+  }
+  .pricing-card.popular .pricing-features li { color: rgba(255,255,255,0.8); }
+  .pricing-features li svg { width:16px; height:16px; fill: var(--green-accent); flex-shrink: 0; }
+  .pricing-features li.off svg { fill: var(--text-light); }
+  .pricing-features li.off { opacity: 0.55; }
+  .btn-pricing {
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 2px solid var(--green-mid);
+    background: transparent;
+    color: var(--green-mid);
+    transition: all var(--transition);
+    text-align: center;
+    display: block;
+  }
+  .btn-pricing:hover { background: var(--green-mid); color: var(--white); }
+  .pricing-card.popular .btn-pricing {
+    background: var(--green-accent);
+    border-color: var(--green-accent);
+    color: var(--green-dark);
+  }
+  .pricing-card.popular .btn-pricing:hover { background: var(--white); border-color: var(--white); }
+
+  /* ── BLOG ── */
+  .blog { background: var(--cream); }
+  .blog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 52px; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .blog-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .blog-card:hover { transform: translateY(-5px); box-shadow: 0 10px 36px rgba(26,58,31,0.12); }
+  .blog-img { height: 220px; overflow: hidden; position: relative; }
+  .blog-img img { width:100%; height:100%; object-fit:cover; transition: transform 0.5s ease; }
+  .blog-card:hover .blog-img img { transform: scale(1.05); }
+  .blog-cat {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    background: var(--green-accent);
+    color: var(--green-dark);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .blog-body { padding: 28px; }
+  .blog-meta { display: flex; gap: 16px; font-size: 0.75rem; color: var(--text-light); margin-bottom: 12px; }
+  .blog-meta span { display: flex; align-items: center; gap: 5px; }
+  .blog-meta svg { width:12px; height:12px; fill: var(--text-light); }
+  .blog-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--green-dark);
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+  .blog-body p { font-size: 0.83rem; color: var(--text-light); line-height: 1.65; margin-bottom: 20px; }
+  .blog-read {
+    color: var(--green-mid);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: gap var(--transition);
+  }
+  .blog-read:hover { gap: 10px; }
+  .blog-read svg { width:13px; height:13px; fill: var(--green-mid); }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(106,184,112,0.1);
+  }
+  .cta-band::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(106,184,112,0.08);
+  }
+  .cta-inner {
+    max-width: 1240px; margin: 0 auto; padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .cta-text h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .cta-text p { color: rgba(255,255,255,0.65); font-size: 1rem; max-width: 480px; line-height: 1.65; }
+  .cta-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-white {
+    background: var(--white);
+    color: var(--green-dark);
+    padding: 15px 36px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 2px solid var(--white);
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all var(--transition);
+  }
+  .btn-white:hover { background: transparent; color: var(--white); }
+
+  /* ── PARTNERS ── */
+  .partners { background: var(--white); padding: 60px 0; }
+  .partners-inner { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .partners-label { text-align: center; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-light); margin-bottom: 36px; }
+  .partners-logos { display: flex; justify-content: center; align-items: center; gap: 48px; flex-wrap: wrap; }
+  .partner-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream-dark);
+    letter-spacing: -0.02em;
+    transition: color var(--transition);
+  }
+  .partner-logo:hover { color: var(--green-mid); }
+
+  /* ── FOOTER ── */
+  .footer { background: var(--green-dark); color: rgba(255,255,255,0.7); padding: 80px 0 0; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .footer-brand .logo { margin-bottom: 20px; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 280px; }
+  .footer-socials { display: flex; gap: 12px; margin-top: 28px; }
+  .social-icon {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background var(--transition);
+    cursor: pointer;
+  }
+  .social-icon:hover { background: var(--green-accent); }
+  .social-icon svg { width:16px; height:16px; fill: rgba(255,255,255,0.8); }
+  .footer-col h4 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    display: flex; align-items: center; gap: 8px;
+    transition: color var(--transition), gap var(--transition);
+  }
+  .footer-links a:hover { color: var(--green-accent); gap: 12px; }
+  .footer-links a::before { content: '→'; font-size: 0.7rem; }
+  .footer-contact-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
+  .footer-contact-icon { margin-top: 2px; flex-shrink: 0; }
+  .footer-contact-icon svg { width:16px; height:16px; fill: var(--green-accent); }
+  .footer-contact-item p { font-size: 0.83rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+  .footer-newsletter { margin-top: 8px; }
+  .footer-newsletter p { font-size: 0.82rem; color: rgba(255,255,255,0.55); margin-bottom: 16px; line-height: 1.5; }
+  .newsletter-form { display: flex; gap: 0; }
+  .newsletter-form input {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-right: none;
+    border-radius: var(--radius) 0 0 var(--radius);
+    padding: 12px 16px;
+    color: var(--white);
+    font-size: 0.82rem;
+    font-family: var(--font-body);
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: rgba(255,255,255,0.35); }
+  .newsletter-form input:focus { border-color: var(--green-accent); }
+  .newsletter-form button {
+    background: var(--green-accent);
+    color: var(--green-dark);
+    border: none;
+    padding: 12px 16px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.8rem;
+    transition: background var(--transition);
+  }
+  .newsletter-form button:hover { background: var(--white); }
+  .footer-bottom {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+  .footer-bottom-links { display: flex; gap: 24px; }
+  .footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.4); transition: color var(--transition); }
+  .footer-bottom-links a:hover { color: var(--green-accent); }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--green-dark);
+    z-index: 9999;
+    padding: 80px 32px 40px;
+    gap: 28px;
+    overflow-y: auto;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu-close {
+    position: absolute;
+    top: 24px; right: 24px;
+    background: none; border: none; cursor: pointer;
+  }
+  .mobile-menu-close svg { width:28px; height:28px; fill: var(--white); }
+  .mobile-menu a { font-family: var(--font-display); font-size: 1.4rem; color: var(--white); font-weight: 600; }
+  .mobile-menu a:hover { color: var(--green-accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero-content { grid-template-columns: 1fr; gap: 60px; }
+    .hero-right { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 60px; }
+    .about-images { height: 420px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .project-item.wide { grid-column: span 1; }
+    .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+    .blog-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .features-strip-inner { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .topbar-left { display: none; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .services-grid, .testimonials-grid, .blog-grid, .projects-grid { grid-template-columns: 1fr; }
+    .services-header, .projects-header, .blog-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .cta-inner { flex-direction: column; }
+    .features-strip-inner { grid-template-columns: 1fr 1fr; }
+    .about-features { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 70px 0; }
+  }
+  @media (max-width: 480px) {
+    .features-strip-inner { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 2.1rem; }
+    .hero-btns { flex-direction: column; }
+    .hero-btns a, .hero-btns button { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        123 Garden Lane, Green Valley, CA 90210
+      </div>
+      <div class="topbar-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        +1 (555) 123-4567
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        Mon – Sat: 8:00 AM – 6:00 PM
+      </div>
+      <a href="#">info@gardenza.com</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21H5.4c.5-1.03 1.1-2.02 1.7-2.97C9.5 20.18 12.3 21 16 21c4-7 2-13-4.45-15.87L12 4c-.84 2.27-1 4.87 1 8.5-.84-.79-1.64-1.7-2.5-2.5C10.5 16 14 17 16.5 18c1.04-2.51 1-5 .5-10z"/></svg>
+      </div>
+      Garden<span>za</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Projects</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+      <a href="#" class="nav-cta">Get a Quote</a>
+    </nav>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="toggleMenu()">
+    <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  </button>
+  <a href="#" onclick="toggleMenu()">Home</a>
+  <a href="#" onclick="toggleMenu()">About</a>
+  <a href="#" onclick="toggleMenu()">Services</a>
+  <a href="#" onclick="toggleMenu()">Projects</a>
+  <a href="#" onclick="toggleMenu()">Blog</a>
+  <a href="#" onclick="toggleMenu()">Contact</a>
+  <a href="#" onclick="toggleMenu()" class="btn-green" style="border-radius:4px;margin-top:16px;">Get a Quote</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-tag reveal">Professional Landscaping Services</div>
+      <h1 class="reveal" style="transition-delay:0.1s">
+        Transform Your <em>Garden</em> Into Paradise
+      </h1>
+      <p class="reveal" style="transition-delay:0.2s">
+        We craft beautiful, sustainable outdoor spaces tailored to your vision. From design to maintenance, Gardenza delivers excellence at every step.
+      </p>
+      <div class="hero-btns reveal" style="transition-delay:0.3s">
+        <a href="#" class="btn-primary">
+          Explore Services
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </a>
+        <a href="#" class="btn-outline">
+          View Projects
+        </a>
+      </div>
+      <div class="hero-stats reveal" style="transition-delay:0.4s">
+        <div>
+          <div class="hero-stat-num">12+</div>
+          <div class="hero-stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">850+</div>
+          <div class="hero-stat-label">Projects Done</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">98%</div>
+          <div class="hero-stat-label">Happy Clients</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-cards">
+        <div class="hero-card">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+          <h4>Garden Design</h4>
+          <p>Custom layouts crafted for beauty and function</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21H5.4c.5-1.03 1.1-2 1.7-2.97C9.5 20.18 12.3 21 16 21c4-7 2-13-4.45-15.87L12 4c-.84 2.27-1 4.87 1 8.5-.84-.79-1.64-1.7-2.5-2.5C10.5 16 14 17 16.5 18c1.04-2.51 1-5 .5-10z"/></svg>
+          </div>
+          <h4>Lawn Care</h4>
+          <p>Year-round maintenance for a lush lawn</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3v1.09C7.09 4.56 3 8.88 3 14c0 1.2.22 2.35.6 3.43L5.16 16.3c-.1-.73-.16-1.48-.16-2.3 0-3.87 3.13-7 7-7s7 3.13 7 7c0 .82-.06 1.57-.16 2.3l1.56 1.13c.38-1.08.6-2.23.6-3.43 0-5.12-4.09-9.44-9-9.91V3h-1z"/></svg>
+          </div>
+          <h4>Tree Services</h4>
+          <p>Safe trimming, pruning, and removal</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14v-4H7l5-8v4h4l-5 8z"/></svg>
+          </div>
+          <h4>Irrigation</h4>
+          <p>Smart water systems for efficient gardens</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="features-strip-inner">
+    <div class="feature-item reveal">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+      </div>
+      <div class="feature-text">
+        <h4>Licensed & Insured</h4>
+        <p>Fully certified professionals you can trust with your property</p>
+      </div>
+    </div>
+    <div class="feature-item reveal" style="transition-delay:0.1s">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+      </div>
+      <div class="feature-text">
+        <h4>Award-Winning Design</h4>
+        <p>Recognized for outstanding landscape artistry</p>
+      </div>
+    </div>
+    <div class="feature-item reveal" style="transition-delay:0.2s">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21H5.4c.5-1.03 1.1-2 1.7-2.97C9.5 20.18 12.3 21 16 21c4-7 2-13-4.45-15.87L12 4c-.84 2.27-1 4.87 1 8.5-.84-.79-1.64-1.7-2.5-2.5C10.5 16 14 17 16.5 18c1.04-2.51 1-5 .5-10z"/></svg>
+      </div>
+      <div class="feature-text">
+        <h4>Eco-Friendly Practices</h4>
+        <p>Sustainable methods protecting your local ecosystem</p>
+      </div>
+    </div>
+    <div class="feature-item reveal" style="transition-delay:0.3s">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      </div>
+      <div class="feature-text">
+        <h4>Expert Team</h4>
+        <p>20+ certified horticulturists and landscape designers</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images reveal-left">
+        <img class="about-img-main"
+          src="https://images.unsplash.com/photo-1585320806297-9794b3e4aaae?w=700&q=80"
+          alt="Gardening work" />
+        <img class="about-img-small"
+          src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&q=80"
+          alt="Beautiful garden" />
+        <div class="about-badge">
+          <div class="about-badge-num">12+</div>
+          <div class="about-badge-text">Years of Excellence</div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="section-tag">About Gardenza</div>
+        <h2 class="section-heading">We Craft <em>Nature</em> Into Breathtaking Spaces</h2>
+        <p class="section-sub">Since 2012, Gardenza has been transforming ordinary outdoor spaces into extraordinary living environments. Our passion for horticulture and commitment to quality makes us the region's most trusted landscaping company.</p>
+        <div class="about-features">
+          <div class="about-feat">
+            <div class="about-feat-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+            <div>
+              <h5>Custom Design Plans</h5>
+              <p>Tailored to your taste, lifestyle, and budget</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+            <div>
+              <h5>Seasonal Maintenance</h5>
+              <p>Year-round care to keep your garden thriving</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+            <div>
+              <h5>Sustainable Materials</h5>
+              <p>Eco-conscious selections for a greener world</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+            <div>
+              <h5>On-Time Delivery</h5>
+              <p>We respect your schedule and deadlines</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-cta">
+          <a href="#" class="btn-green">
+            Our Story
+            <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+          </a>
+          <div class="about-cta-person">
+            <img class="about-cta-avatar"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+              alt="CEO" />
+            <div>
+              <div class="about-cta-name">James Greenwood</div>
+              <div class="about-cta-role">Founder & Head Designer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-tag reveal">What We Offer</div>
+        <h2 class="section-heading reveal">Our <em>Professional</em> Services</h2>
+      </div>
+      <a href="#" class="btn-green-outline reveal">All Services</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Garden Design"/>
+          <div class="service-img-overlay"></div>
+          <div class="service-num">01</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+          <h3>Garden Design</h3>
+          <p>Creative, functional garden layouts crafted to maximize beauty and your outdoor enjoyment all year round.</p>
+          <a href="#" class="service-link">Learn More <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" alt="Lawn Care"/>
+          <div class="service-img-overlay"></div>
+          <div class="service-num">02</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21H5.4c.5-1.03 1.1-2 1.7-2.97C9.5 20.18 12.3 21 16 21c4-7 2-13-4.45-15.87L12 4c-.84 2.27-1 4.87 1 8.5-.84-.79-1.64-1.7-2.5-2.5C10.5 16 14 17 16.5 18c1.04-2.51 1-5 .5-10z"/></svg></div>
+          <h3>Lawn Maintenance</h3>
+          <p>Regular mowing, edging, fertilizing and seasonal treatments keeping your lawn lush, green, and healthy.</p>
+          <a href="#" class="service-link">Learn More <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?w=600&q=80" alt="Tree Services"/>
+          <div class="service-img-overlay"></div>
+          <div class="service-num">03</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 2.38 1.19 4.47 3 5.74V17h2v3h4v-3h2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 00-7-7z"/></svg></div>
+          <h3>Tree & Hedge Trimming</h3>
+          <p>Expert pruning and shaping to promote healthy growth, enhance curb appeal, and maintain safety.</p>
+          <a href="#" class="service-link">Learn More <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.3s">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4aaae?w=600&q=80" alt="Irrigation"/>
+          <div class="service-img-overlay"></div>
+          <div class="service-num">04</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2C20 10.48 17.33 6.55 12 2z"/></svg></div>
+          <h3>Irrigation Systems</h3>
+          <p>Smart, water-efficient irrigation systems designed for optimal plant health and lower water bills.</p>
+          <a href="#" class="service-link">Learn More <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.4s">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=600&q=80" alt="Hardscaping"/>
+          <div class="service-img-overlay"></div>
+          <div class="service-num">05</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg></div>
+          <h3>Hardscaping & Patios</h3>
+          <p>Beautifully constructed patios, pathways, retaining walls and outdoor living areas that last.</p>
+          <a href="#" class="service-link">Learn More <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.5s">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600&q=80" alt="Planting"/>
+          <div class="service-img-overlay"></div>
+          <div class="service-num">06</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22V13M12 13C12 7 7 4 2 4c0 5 3 9 10 9M12 13c0-6 5-9 10-9 0 5-3 9-10 9"/></svg></div>
+          <h3>Planting & Landscaping</h3>
+          <p>Seasonal planting, soil conditioning, mulching, and comprehensive landscape transformations.</p>
+          <a href="#" class="service-link">Learn More <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-img reveal-left">
+        <img src="https://images.unsplash.com/photo-1604762524889-3e2fcc145683?w=800&q=80" alt="Why Choose Us"/>
+        <div class="why-img-badge">
+          <div class="why-img-badge-icon">🏆</div>
+          <div class="why-img-badge-text">
+            <strong>#1 Rated</strong>
+            <span>in the region 2024</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="section-tag">Why Gardenza</div>
+        <h2 class="section-heading">Reasons to <em>Choose</em> Us</h2>
+        <p class="section-sub">We combine horticultural expertise with a genuine passion for outdoor beauty, delivering results that consistently exceed expectations.</p>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-item-num">01</div>
+            <div>
+              <h4>Expert Consultation & Planning</h4>
+              <p>Our certified designers listen to your vision, assess your space, and develop a detailed plan before a single shovel hits the ground.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-item-num">02</div>
+            <div>
+              <h4>Premium Materials & Plants</h4>
+              <p>We source only the highest quality plants, soils, and hardscape materials — ensuring longevity and lasting beauty in every project.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-item-num">03</div>
+            <div>
+              <h4>Transparent Pricing</h4>
+              <p>No surprise costs. Detailed quotes upfront with flexible packages to suit every budget and every ambition.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-item-num">04</div>
+            <div>
+              <h4>Aftercare & Support</h4>
+              <p>Post-project support and maintenance programs ensure your garden thrives long after our team leaves.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+    <div class="process-header">
+      <div class="section-tag reveal">How It Works</div>
+      <h2 class="section-heading reveal" style="transition-delay:0.1s">Our Simple <em>4-Step</em> Process</h2>
+      <p class="section-sub reveal" style="transition-delay:0.2s;margin:16px auto 0;text-align:center">From your first call to a finished garden, we make the journey seamless and enjoyable.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="process-step-num">01</div>
+        <h4>Initial Consultation</h4>
+        <p>We meet with you to understand your goals, style preferences, and budget requirements.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.15s">
+        <div class="process-step-num">02</div>
+        <h4>Design & Planning</h4>
+        <p>Our designers create a detailed layout and plant selection tailored to your property.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.3s">
+        <div class="process-step-num">03</div>
+        <h4>Implementation</h4>
+        <p>Our skilled crew brings the design to life with precision, care, and craftsmanship.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.45s">
+        <div class="process-step-num">04</div>
+        <h4>Aftercare & Maintenance</h4>
+        <p>We follow up with guidance and ongoing maintenance so your garden thrives forever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section class="stats-band">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num">850<span class="stat-suffix">+</span></div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.1s">
+        <div class="stat-num">98<span class="stat-suffix">%</span></div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.2s">
+        <div class="stat-num">12<span class="stat-suffix">+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.3s">
+        <div class="stat-num">24<span class="stat-suffix"></span></div>
+        <div class="stat-label">Expert Team Members</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS / GALLERY -->
+<section class="projects">
+  <div class="container">
+    <div class="projects-header">
+      <div>
+        <div class="section-tag reveal">Our Work</div>
+        <h2 class="section-heading reveal">Recent <em>Projects</em></h2>
+      </div>
+      <a href="#" class="btn-green-outline reveal">View All</a>
+    </div>
+    <div class="projects-filters reveal">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Residential</button>
+      <button class="filter-btn">Commercial</button>
+      <button class="filter-btn">Garden Design</button>
+      <button class="filter-btn">Hardscaping</button>
+    </div>
+    <div class="projects-grid">
+      <div class="project-item wide reveal">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="Project 1"/>
+        <div class="project-overlay">
+          <div class="project-overlay-content">
+            <h4>Modern Backyard Oasis</h4>
+            <p>Residential • Garden Design</p>
+          </div>
+        </div>
+      </div>
+      <div class="project-item tall reveal" style="transition-delay:0.1s">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" alt="Project 2"/>
+        <div class="project-overlay">
+          <div class="project-overlay-content">
+            <h4>Zen Garden Retreat</h4>
+            <p>Residential • Planting</p>
+          </div>
+        </div>
+      </div>
+      <div class="project-item reveal" style="transition-delay:0.2s">
+        <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?w=600&q=80" alt="Project 3"/>
+        <div class="project-overlay">
+          <div class="project-overlay-content">
+            <h4>Corporate HQ Grounds</h4>
+            <p>Commercial • Maintenance</p>
+          </div>
+        </div>
+      </div>
+      <div class="project-item reveal" style="transition-delay:0.3s">
+        <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4aaae?w=600&q=80" alt="Project 4"/>
+        <div class="project-overlay">
+          <div class="project-overlay-content">
+            <h4>Stone Patio & Pathway</h4>
+            <p>Residential • Hardscaping</p>
+          </div>
+        </div>
+      </div>
+      <div class="project-item reveal" style="transition-delay:0.4s">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600&q=80" alt="Project 5"/>
+        <div class="project-overlay">
+          <div class="project-overlay-content">
+            <h4>Wildflower Meadow</h4>
+            <p>Residential • Planting</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="section-tag reveal">Testimonials</div>
+      <h2 class="section-heading reveal" style="transition-delay:0.1s">What Our <em>Clients</em> Say</h2>
+      <p class="section-sub reveal" style="transition-delay:0.2s;margin:16px auto 0;text-align:center">Over 850 happy clients trust Gardenza for their outdoor spaces.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+        </div>
+        <p class="testimonial-text">Gardenza completely transformed our backyard into something we never thought possible. The team was professional, creative, and went above and beyond our expectations.</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&q=80" alt="Sarah M."/>
+          <div>
+            <div class="testimonial-name">Sarah Mitchell</div>
+            <div class="testimonial-role">Homeowner, Beverly Hills</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.15s">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+        </div>
+        <p class="testimonial-text">Hired Gardenza for our office complex grounds. The result was stunning and our employees love the environment. Maintenance team is always on time and thorough.</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="David K."/>
+          <div>
+            <div class="testimonial-name">David Kowalski</div>
+            <div class="testimonial-role">Facilities Manager, TechCorp</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.3s">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+        </div>
+        <p class="testimonial-text">James and the team designed a beautiful cottage garden that feels completely natural yet planned. The attention to detail with plant selection was impressive.</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Emma T."/>
+          <div>
+            <div class="testimonial-name">Emma Thompson</div>
+            <div class="testimonial-role">Homeowner, Pasadena</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="container">
+    <div class="pricing-header">
+      <div class="section-tag reveal">Pricing Plans</div>
+      <h2 class="section-heading reveal" style="transition-delay:0.1s">Simple <em>Transparent</em> Pricing</h2>
+      <p class="section-sub reveal" style="transition-delay:0.2s;margin:16px auto 0;text-align:center">Choose the plan that suits your garden's needs. All plans include free consultation.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price"><sup>$</sup>149</div>
+        <div class="pricing-period">/ per visit</div>
+        <ul class="pricing-features">
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Lawn mowing & edging</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Basic weeding</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Leaf & debris cleanup</li>
+          <li class="off"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Fertilization</li>
+          <li class="off"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Design consultation</li>
+        </ul>
+        <a href="#" class="btn-pricing">Get Started</a>
+      </div>
+      <div class="pricing-card popular reveal" style="transition-delay:0.15s">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-plan">Professional</div>
+        <div class="pricing-price"><sup>$</sup>349</div>
+        <div class="pricing-period">/ per month</div>
+        <ul class="pricing-features">
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Weekly lawn maintenance</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Seasonal fertilization</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Hedge trimming</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Irrigation check</li>
+          <li class="off"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Full design service</li>
+        </ul>
+        <a href="#" class="btn-pricing">Choose Plan</a>
+      </div>
+      <div class="pricing-card reveal" style="transition-delay:0.3s">
+        <div class="pricing-plan">Premium</div>
+        <div class="pricing-price"><sup>$</sup>699</div>
+        <div class="pricing-period">/ per month</div>
+        <ul class="pricing-features">
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> All Professional features</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Full design consultation</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Priority scheduling</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Seasonal planting</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> 24/7 emergency support</li>
+        </ul>
+        <a href="#" class="btn-pricing">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog">
+  <div class="container">
+    <div class="blog-header">
+      <div>
+        <div class="section-tag reveal">From the Blog</div>
+        <h2 class="section-heading reveal">Latest <em>Articles</em> & Tips</h2>
+      </div>
+      <a href="#" class="btn-green-outline reveal">All Posts</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" alt="Blog 1"/>
+          <span class="blog-cat">Lawn Care</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span><svg viewBox="0 0 24 24"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg> March 5, 2026</span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14v-4H7l5-8v4h4l-5 8z"/></svg> 5 min read</span>
+          </div>
+          <h3>10 Essential Spring Lawn Care Tips for a Lush Green Yard</h3>
+          <p>As the temperatures warm up, your lawn needs attention. Follow these expert tips to get your grass ready for the growing season.</p>
+          <a href="#" class="blog-read">Read Article <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+        </div>
+      </div>
+      <div class="blog-card reveal" style="transition-delay:0.15s">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4aaae?w=600&q=80" alt="Blog 2"/>
+          <span class="blog-cat">Garden Design</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span><svg viewBox="0 0 24 24"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg> Feb 20, 2026</span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14v-4H7l5-8v4h4l-5 8z"/></svg> 7 min read</span>
+          </div>
+          <h3>How to Design a Low-Maintenance Garden That Looks Stunning</h3>
+          <p>Discover the plants, layouts, and strategies that deliver maximum beauty with minimal effort throughout the seasons.</p>
+          <a href="#" class="blog-read">Read Article <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+        </div>
+      </div>
+      <div class="blog-card reveal" style="transition-delay:0.3s">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Blog 3"/>
+          <span class="blog-cat">Sustainability</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span><svg viewBox="0 0 24 24"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg> Feb 8, 2026</span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14v-4H7l5-8v4h4l-5 8z"/></svg> 4 min read</span>
+          </div>
+          <h3>The Benefits of Rainwater Harvesting for Your Home Garden</h3>
+          <p>Learn how capturing rainwater can save money, support plant health, and reduce your environmental footprint.</p>
+          <a href="#" class="blog-read">Read Article <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="cta-inner">
+    <div class="cta-text reveal-left">
+      <h2>Ready to Transform Your Outdoor Space?</h2>
+      <p>Get in touch today for a free consultation. Our team is ready to turn your garden dreams into a beautiful reality.</p>
+    </div>
+    <div class="cta-actions reveal-right">
+      <a href="#" class="btn-white">
+        Book Free Consultation
+        <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+      </a>
+      <a href="tel:+15551234567" class="btn-outline" style="border-color:rgba(255,255,255,0.5)">
+        <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        Call Us Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners">
+  <div class="partners-inner">
+    <p class="partners-label">Trusted Partners & Certifications</p>
+    <div class="partners-logos">
+      <div class="partner-logo">GreenMark</div>
+      <div class="partner-logo">EcoScape</div>
+      <div class="partner-logo">LandPro</div>
+      <div class="partner-logo">NatureFirst</div>
+      <div class="partner-logo">GrowWell</div>
+      <div class="partner-logo">TerraCert</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="color:white">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21H5.4c.5-1.03 1.1-2 1.7-2.97C9.5 20.18 12.3 21 16 21c4-7 2-13-4.45-15.87L12 4c-.84 2.27-1 4.87 1 8.5-.84-.79-1.64-1.7-2.5-2.5C10.5 16 14 17 16.5 18c1.04-2.51 1-5 .5-10z"/></svg>
+          </div>
+          Garden<span style="color:var(--green-accent)">za</span>
+        </a>
+        <p>We craft extraordinary outdoor environments that bring nature's beauty into everyday life. Serving the greater Los Angeles area since 2012.</p>
+        <div class="footer-socials">
+          <div class="social-icon"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div>
+          <div class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+          <div class="social-icon"><svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></div>
+          <div class="social-icon"><svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">Services</a>
+          <a href="#">Projects</a>
+          <a href="#">Pricing</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <div class="footer-links">
+          <a href="#">Garden Design</a>
+          <a href="#">Lawn Maintenance</a>
+          <a href="#">Tree Trimming</a>
+          <a href="#">Irrigation</a>
+          <a href="#">Hardscaping</a>
+          <a href="#">Planting</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <p>123 Garden Lane, Green Valley, CA 90210, USA</p>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <p>+1 (555) 123-4567</p>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          <p>info@gardenza.com</p>
+        </div>
+        <div class="footer-newsletter">
+          <p>Subscribe for seasonal tips and special offers</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address"/>
+            <button type="button">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(0,0,0,0.2)">
+    <div class="footer-bottom">
+      <p>© 2026 Gardenza. All rights reserved. Crafted with 🌿 for nature lovers.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll effect
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+    document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+  }
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCounter(el, target, suffix='') {
+    let start = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = Math.floor(start) + suffix;
+    }, 16);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = entry.target.querySelectorAll('.stat-num');
+        nums.forEach(num => {
+          const text = num.textContent;
+          const val = parseInt(text);
+          const suffix = text.replace(/[0-9]/g,'');
+          animateCounter(num, val, suffix);
+        });
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const statsGrid = document.querySelector('.stats-grid');
+  if (statsGrid) statsObserver.observe(statsGrid);
+</script>
+</body>
+</html>
